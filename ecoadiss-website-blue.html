@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eco Adiss Packaging PLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green-dark:#0f2a4a;
+  --green-mid:#1a5a8a;
+  --green-light:#2878c8;
+  --green-pale:#e0eef8;
+  --green-muted:#a8d0f0;
+  --earth:#1a6fa0;
+  --earth-light:#ddf0fc;
+  --cream:#f4f8fd;
+  --text-dark:#1a1a1a;
+  --text-mid:#444;
+  --text-muted:#777;
+  --white:#fff;
+  --radius:12px;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover:0 8px 32px rgba(0,0,0,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text-dark);background:var(--cream);line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(15,42,74,0.97);
+  backdrop-filter:blur(14px);
+  padding:0 4%;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--green-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo-icon svg{width:20px;height:20px;fill:white}
+.nav-logo-text span{font-family:'Playfair Display',serif;font-size:1.05rem;color:white;display:block;line-height:1.1}
+.nav-logo-text small{font-size:0.6rem;color:var(--green-muted);text-transform:uppercase;letter-spacing:0.1em;font-family:'DM Sans',sans-serif}
+
+/* hamburger */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.nav-toggle span{width:22px;height:2px;background:rgba(255,255,255,0.8);border-radius:2px;transition:all 0.3s}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.nav-menu{display:flex;align-items:center;gap:1.8rem}
+nav ul{display:flex;gap:0.15rem;list-style:none;align-items:center}
+nav ul a{
+  color:rgba(255,255,255,0.78);text-decoration:none;
+  font-size:0.78rem;font-weight:500;letter-spacing:0.06em;
+  transition:color 0.2s;text-transform:uppercase;
+  padding:6px 10px;border-radius:6px;
+}
+nav ul a:hover,nav ul a.active{color:white;background:rgba(255,255,255,0.08)}
+.nav-cta-group{display:flex;gap:8px;align-items:center;margin-left:0.8rem}
+.nav-order-btn{
+  background:var(--green-light);color:white;
+  padding:8px 16px;border-radius:6px;
+  text-decoration:none;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.04em;transition:background 0.2s;
+  text-transform:uppercase;white-space:nowrap;
+}
+.nav-order-btn:hover{background:var(--earth)}
+.nav-whatsapp-btn{
+  background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);
+  padding:8px 14px;border-radius:6px;
+  text-decoration:none;font-size:0.78rem;font-weight:500;
+  letter-spacing:0.04em;transition:all 0.2s;
+  text-transform:uppercase;white-space:nowrap;border:1px solid rgba(255,255,255,0.2);
+}
+.nav-whatsapp-btn:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.45)}
+
+/* ── HERO ── */
+.hero{
+  min-height:88vh;
+  background:linear-gradient(135deg,var(--green-dark) 0%,#163d6a 55%,#1e5898 100%);
+  display:flex;align-items:center;padding:80px 5%;
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;right:-6%;top:-8%;width:520px;height:520px;background:rgba(255,255,255,0.025);border-radius:50%;border:70px solid rgba(255,255,255,0.04)}
+.hero::after{content:'';position:absolute;right:10%;bottom:-12%;width:300px;height:300px;background:rgba(255,255,255,0.02);border-radius:50%;border:45px solid rgba(255,255,255,0.03)}
+.hero-inner{display:flex;align-items:center;gap:60px;width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.hero-content{flex:1;max-width:600px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:var(--green-muted);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:1.4rem;font-weight:500}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);color:white;line-height:1.15;margin-bottom:1.1rem}
+.hero h1 em{font-style:italic;color:var(--green-muted)}
+.hero p{color:rgba(255,255,255,0.7);font-size:1rem;line-height:1.75;margin-bottom:2rem;font-weight:300;max-width:500px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:white;color:var(--green-dark);padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.88rem;transition:all 0.2s;letter-spacing:0.02em}
+.btn-primary:hover{background:var(--green-muted)}
+.btn-outline{border:1.5px solid rgba(255,255,255,0.4);color:white;padding:11px 26px;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.88rem;transition:all 0.2s}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex-shrink:0;width:300px}
+.hero-stat{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px 18px;backdrop-filter:blur(8px)}
+.hero-stat strong{display:block;font-size:1.6rem;font-weight:600;color:white;font-family:'Playfair Display',serif;line-height:1.1}
+.hero-stat span{font-size:0.7rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;margin-top:3px;display:block}
+
+/* ── SECTIONS ── */
+section{padding:72px 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--green-mid);font-weight:600;margin-bottom:0.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2;color:var(--green-dark);margin-bottom:0.9rem}
+.section-sub{color:var(--text-muted);font-size:0.96rem;max-width:560px;line-height:1.7;margin-bottom:2.2rem}
+
+/* ── ABOUT ── */
+.about{background:white}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-points{display:grid;gap:14px;margin-top:1.4rem}
+.about-point{display:flex;gap:14px;align-items:flex-start}
+.about-point-icon{width:38px;height:38px;min-width:38px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.about-point-icon svg{width:19px;height:19px;fill:var(--green-mid)}
+.about-point h4{font-size:0.9rem;font-weight:600;color:var(--green-dark);margin-bottom:2px}
+.about-point p{font-size:0.82rem;color:var(--text-muted);line-height:1.55}
+.about-visual{background:var(--green-pale);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.about-visual-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--green-dark);text-align:center;margin-bottom:4px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{background:white;border-radius:12px;padding:16px;text-align:center}
+.stat-box strong{display:block;font-size:1.45rem;font-weight:700;color:var(--green-mid);font-family:'Playfair Display',serif}
+.stat-box small{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em}
+.ban-badge{background:var(--green-dark);color:white;border-radius:12px;padding:16px;text-align:center;font-size:0.82rem;line-height:1.55}
+.ban-badge strong{display:block;color:var(--green-muted);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+
+/* ── PRODUCTS ── */
+.products{background:var(--cream)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+
+.product-card{background:white;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:all 0.25s;border:1px solid rgba(0,0,0,0.05)}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+
+/* product image area — now uses a real photo-style layout */
+.product-img-zone{position:relative;overflow:hidden}
+
+/* SIZE SHOWCASE — 3 views side by side */
+.size-showcase{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:10px;padding:24px 16px 16px;
+  background:linear-gradient(160deg,#e0eef8 0%,#b8d8f0 100%);
+  min-height:200px;
+}
+.size-showcase.nonwoven-bg{background:linear-gradient(160deg,#d0e8f8 0%,#a0ccf0 100%)}
+.size-showcase.custom-bg{background:linear-gradient(160deg,#e8eaf5 0%,#c5cce0 100%)}
+
+.size-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform 0.2s}
+.size-item:hover{transform:translateY(-4px)}
+.size-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--earth);background:rgba(255,255,255,0.8);padding:3px 8px;border-radius:10px}
+.size-label.green{color:var(--green-mid)}
+.size-label.blue{color:#3a4d88}
+
+/* Kraft paper bag SVGs at 3 sizes */
+.bag-xs{width:52px;height:58px}
+.bag-sm{width:68px;height:76px}
+.bag-md{width:88px;height:98px}
+.bag-lg{width:108px;height:120px}
+
+.product-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.92);font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-mid);padding:4px 10px;border-radius:20px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+
+.product-body{padding:22px}
+.product-name{font-size:1.02rem;font-weight:700;color:var(--green-dark);margin-bottom:6px}
+.product-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.55;margin-bottom:14px}
+.size-price-table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.size-price-table th{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);padding:4px 0;text-align:left;border-bottom:1px solid #f0f0f0;font-weight:600}
+.size-price-table td{font-size:0.84rem;padding:7px 0;border-bottom:1px solid #f8f8f8;color:var(--text-dark)}
+.size-price-table td:last-child{font-weight:600;color:var(--green-mid);text-align:right}
+.min-order{font-size:0.73rem;color:var(--text-muted);font-style:italic}
+.btn-order-card{display:block;text-align:center;background:var(--green-pale);color:var(--green-dark);text-decoration:none;padding:10px;border-radius:8px;font-size:0.84rem;font-weight:600;transition:all 0.2s;margin-top:14px;border:none;cursor:pointer;width:100%}
+.btn-order-card:hover{background:var(--green-mid);color:white}
+
+/* size dimension badge */
+.size-dims{font-size:0.6rem;color:rgba(0,0,0,0.4);text-align:center;margin-top:2px}
+
+/* ── ORDER ── */
+.order{background:var(--green-dark)}
+.order .section-label{color:var(--green-muted)}
+.order .section-title{color:white}
+.order .section-sub{color:rgba(255,255,255,0.6)}
+.order-form-wrapper{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:36px;max-width:820px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);font-weight:600}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:11px 13px;color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green-light)}
+.form-group select option{background:var(--green-dark);color:white}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3)}
+.form-group textarea{resize:vertical;min-height:90px}
+.order-items-section{grid-column:1/-1;margin-top:6px}
+.order-items-title{font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6);font-weight:600;margin-bottom:10px}
+.order-item-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;align-items:end;margin-bottom:9px}
+.order-item-row select,.order-item-row input{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:9px 11px;color:white;font-family:'DM Sans',sans-serif;font-size:0.86rem;outline:none}
+.order-item-row select option{background:var(--green-dark)}
+.btn-add-item{background:transparent;border:1px dashed rgba(255,255,255,0.28);color:rgba(255,255,255,0.55);border-radius:8px;padding:9px 16px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;margin-top:4px}
+.btn-add-item:hover{border-color:var(--green-light);color:var(--green-muted)}
+.btn-remove{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.btn-remove:hover{background:rgba(200,60,60,0.25);color:#ff8a8a;border-color:rgba(200,60,60,0.4)}
+.order-summary{background:rgba(255,255,255,0.05);border-radius:10px;padding:14px;margin-top:8px;grid-column:1/-1;font-size:0.86rem;color:rgba(255,255,255,0.7);display:flex;justify-content:space-between;align-items:center}
+.order-summary strong{color:white;font-size:1.02rem}
+.btn-submit{background:var(--green-light);color:white;border:none;padding:13px 30px;border-radius:8px;font-size:0.92rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.03em;margin-top:6px}
+.btn-submit:hover{background:white;color:var(--green-dark)}
+.form-note{font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:8px;line-height:1.6}
+.success-msg{display:none;background:rgba(40,120,200,0.22);border:1px solid rgba(40,120,200,0.45);border-radius:10px;padding:14px 18px;color:var(--green-muted);font-size:0.88rem;margin-top:12px;grid-column:1/-1}
+
+/* ── CONTACT ── */
+.contact{background:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-card{background:var(--green-pale);border-radius:16px;padding:28px;margin-bottom:18px;display:flex;gap:16px;align-items:flex-start}
+.contact-icon{width:46px;height:46px;min-width:46px;background:var(--green-mid);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.contact-icon svg{width:22px;height:22px;fill:white}
+.contact-info h4{font-weight:600;color:var(--green-dark);text-transform:uppercase;letter-spacing:0.06em;font-size:0.74rem;margin-bottom:4px}
+.contact-info p,.contact-info a{font-size:0.98rem;color:var(--text-dark);text-decoration:none;font-weight:500}
+.contact-info a:hover{color:var(--green-mid)}
+.contact-map{background:var(--green-pale);border-radius:16px;padding:30px}
+.contact-map h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--green-dark);margin-bottom:14px}
+.location-badge{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.location-badge svg{width:18px;height:18px;fill:var(--green-mid);margin-top:3px;flex-shrink:0}
+.location-badge span{font-size:0.88rem;color:var(--text-mid);line-height:1.5}
+.hours-table{width:100%;margin-top:18px;border-collapse:collapse}
+.hours-table td{padding:7px 0;font-size:0.84rem;border-bottom:1px solid rgba(0,0,0,0.06);color:var(--text-mid)}
+.hours-table td:first-child{color:var(--text-dark);font-weight:500}
+.hours-table td:last-child{text-align:right;color:var(--green-mid);font-weight:600}
+.social-links{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.social-link{background:white;border:1px solid var(--green-muted);color:var(--green-dark);padding:7px 14px;border-radius:20px;text-decoration:none;font-size:0.78rem;font-weight:600;transition:all 0.2s;letter-spacing:0.04em}
+.social-link:hover{background:var(--green-mid);color:white;border-color:var(--green-mid)}
+
+/* ── FOOTER ── */
+footer{background:var(--green-dark);color:rgba(255,255,255,0.5);text-align:center;padding:28px 5%;font-size:0.78rem;line-height:1.9}
+footer strong{color:rgba(255,255,255,0.8)}
+footer a{color:var(--green-muted);text-decoration:none}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--green-mid);color:white;padding:13px 22px;border-radius:10px;font-size:0.88rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.2);transform:translateY(100px);opacity:0;transition:all 0.4s;z-index:999}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Sales stats strip */
+.stats-strip{background:white;border-radius:16px;padding:28px;margin-top:28px;border:1px solid #eee}
+.stats-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.ss-item{text-align:center;padding:14px;background:var(--green-pale);border-radius:12px}
+.ss-item.earth{background:var(--earth-light)}
+.ss-item strong{display:block;font-size:1.3rem;color:var(--green-mid);font-family:'Playfair Display',serif}
+.ss-item.earth strong{color:var(--earth)}
+.ss-item small{color:var(--text-muted);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-stats{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+
+@media(max-width:768px){
+  nav{height:58px;padding:0 4%}
+  .nav-menu{
+    display:none;
+    position:fixed;
+    top:58px;left:0;right:0;
+    background:rgba(15,42,74,0.98);
+    flex-direction:column;
+    align-items:stretch;
+    padding:16px 4% 20px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    gap:4px;
+    backdrop-filter:blur(14px);
+  }
+  .nav-menu.open{display:flex}
+  nav ul{flex-direction:column;gap:2px}
+  nav ul a{padding:10px 12px;border-radius:8px;font-size:0.85rem}
+  .nav-cta-group{flex-direction:column;margin-left:0;margin-top:8px;gap:6px}
+  .nav-order-btn,.nav-whatsapp-btn{text-align:center;padding:11px;font-size:0.82rem}
+  .nav-toggle{display:flex}
+
+  .hero{min-height:auto;padding:72px 5% 56px}
+  .hero h1{font-size:2rem}
+  section{padding:52px 5%}
+  .form-grid{grid-template-columns:1fr}
+  .order-item-row{grid-template-columns:1fr 1fr;gap:8px}
+  .order-item-row select:first-child{grid-column:1/-1}
+  .order-form-wrapper{padding:24px}
+}
+
+@media(max-width:480px){
+  .size-showcase{padding:18px 12px 12px;gap:6px;min-height:170px}
+  .products-grid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .hero-ctas{flex-direction:column}
+  .btn-primary,.btn-outline{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.64-.8 3.16-2.15 4.1zM9 18h6v1c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1v-1z"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>Eco Adiss</span>
+      <small>Packaging PLC</small>
+    </div>
+  </a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-menu" id="navMenu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#order">Orders</a></li>
+      <li><a href="#contact">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta-group">
+      <a href="https://wa.me/251904238384" class="nav-whatsapp-btn" target="_blank">💬 WhatsApp</a>
+      <a href="#order" class="nav-order-btn">📦 Order Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 Ethiopia's Eco-Packaging Leader</div>
+      <h1>Sustainable Packaging<br/>for a <em>Greener Ethiopia</em></h1>
+      <p>Eco Adiss Packaging PLC manufactures kraft paper bags, non-woven reusable bags, and custom branded packaging — locally made in Addis Ababa, fully compliant with Ethiopia's plastic ban regulation.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">View Products & Prices</a>
+        <a href="#order" class="btn-outline">Place an Order</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>ETB 15–50</strong><span>Per bag starting price</span></div>
+      <div class="hero-stat"><strong>3 Lines</strong><span>Paper, Non-Woven & Custom</span></div>
+      <div class="hero-stat"><strong>500+ MOQ</strong><span>For custom branding</span></div>
+      <div class="hero-stat"><strong>Addis AA</strong><span>City-wide delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">Ethiopia's Trusted Local Packaging Manufacturer</h2>
+        <p class="section-sub">Founded and operated from Kolfe Keranio Sub-City, Addis Ababa, Eco Adiss Packaging PLC produces high-quality, affordable, and 100% plastic-free packaging alternatives for businesses across Ethiopia.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="about-point-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67v4.33c0 3.94-2.72 7.63-6 8.93-3.28-1.3-6-5-6-8.93V7.67L12 5z"/></svg></div>
+            <div>
+              <h4>Plastic Ban Compliant</h4>
+              <p>Fully aligned with Council of Ministers Regulation No. 489/2021 — all products are reusable or biodegradable, legally compliant across Ethiopia.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+            <div>
+              <h4>Custom Branding Available</h4>
+              <p>Print your company name, logo, and design directly on our bags. Clients submit artwork digitally — we handle the rest with our two dedicated logo printers.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <div>
+              <h4>One-Stop Packaging Supplier</h4>
+              <p>Paper bags, non-woven bags, and custom branded packaging all under one roof. Serving bakeries, supermarkets, e-commerce, NGOs, and corporate clients.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+            <div>
+              <h4>Fast Addis Ababa Delivery</h4>
+              <p>Serving Merkato, Bole, Kazanchis, Piassa, Sarbet, and surrounding areas. Order via website, WhatsApp, or phone with city-wide delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-title">Business at a Glance</div>
+        <div class="stat-row">
+          <div class="stat-box"><strong>8</strong><small>Full-time staff</small></div>
+          <div class="stat-box"><strong>925</strong><small>Bags / day capacity</small></div>
+          <div class="stat-box"><strong>ETB 500K</strong><small>Starting capital</small></div>
+          <div class="stat-box"><strong>7</strong><small>Product variants</small></div>
+        </div>
+        <div class="ban-badge">
+          <strong>🚫 Ethiopia Plastic Ban — Regulation 489/2021</strong>
+          Single-use plastic bags are fully prohibited across Ethiopia. Every business must now source reusable or biodegradable alternatives — Eco Adiss is your local solution.
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><strong>200K+</strong><small>City-wide monthly demand</small></div>
+          <div class="stat-box"><strong>6.7%</strong><small>Break-even revenue threshold</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+  <div class="section-inner">
+    <p class="section-label">Our Products</p>
+    <h2 class="section-title">Pricing & Sizes</h2>
+    <p class="section-sub">All prices are per piece in Ethiopian Birr (ETB). Custom branding requires a minimum order of 500 units. Click any size to order directly.</p>
+
+    <div class="products-grid">
+
+      <!-- ── Kraft Paper Bags ── -->
+      <div class="product-card">
+        <div class="product-img-zone">
+          <span class="product-tag">Kraft Paper</span>
+          <!-- 3 sizes shown side by side: Small, Medium, Large -->
+          <div class="size-showcase">
+            <!-- SMALL -->
+            <div class="size-item" onclick="scrollToOrder('Kraft Paper Bag — Small')">
+              <svg class="bag-sm" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="24" width="60" height="60" rx="4" fill="#5b9bd5" stroke="#1a6fa0" stroke-width="2"/>
+                <rect x="15" y="24" width="50" height="52" rx="3" fill="#4a88c0"/>
+                <rect x="10" y="24" width="60" height="11" rx="4" fill="#3a74aa" stroke="#1a6fa0" stroke-width="1.5"/>
+                <path d="M27 24 Q27 10 40 10 Q53 10 53 24" stroke="#0f4878" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="20" y="40" width="40" height="1.5" rx="1" fill="rgba(255,255,255,0.3)"/>
+                <rect x="20" y="50" width="32" height="1.2" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="20" y="57" width="26" height="1.2" rx="1" fill="rgba(255,255,255,0.18)"/>
+              </svg>
+              <span class="size-label">Small</span>
+              <span class="size-dims">~20×10×30 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--earth)">ETB 15</span>
+            </div>
+            <!-- MEDIUM -->
+            <div class="size-item" onclick="scrollToOrder('Kraft Paper Bag — Medium')">
+              <svg class="bag-md" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="28" width="76" height="76" rx="4" fill="#5b9bd5" stroke="#1a6fa0" stroke-width="2"/>
+                <rect x="18" y="28" width="64" height="66" rx="3" fill="#4a88c0"/>
+                <rect x="12" y="28" width="76" height="13" rx="4" fill="#3a74aa" stroke="#1a6fa0" stroke-width="1.5"/>
+                <path d="M32 28 Q32 12 50 12 Q68 12 68 28" stroke="#0f4878" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="22" y="48" width="56" height="2" rx="1" fill="rgba(255,255,255,0.3)"/>
+                <rect x="22" y="60" width="44" height="1.5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="22" y="69" width="36" height="1.5" rx="1" fill="rgba(255,255,255,0.18)"/>
+              </svg>
+              <span class="size-label">Medium</span>
+              <span class="size-dims">~30×14×38 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--earth)">ETB 22.50</span>
+            </div>
+            <!-- LARGE -->
+            <div class="size-item" onclick="scrollToOrder('Kraft Paper Bag — Large')">
+              <svg class="bag-lg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="30" width="100" height="94" rx="5" fill="#5b9bd5" stroke="#1a6fa0" stroke-width="2.5"/>
+                <rect x="16" y="30" width="88" height="82" rx="4" fill="#4a88c0"/>
+                <rect x="10" y="30" width="100" height="16" rx="5" fill="#3a74aa" stroke="#1a6fa0" stroke-width="2"/>
+                <path d="M36 30 Q36 12 60 12 Q84 12 84 30" stroke="#0f4878" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="22" y="54" width="76" height="2.5" rx="1.2" fill="rgba(255,255,255,0.3)"/>
+                <rect x="22" y="68" width="60" height="2" rx="1" fill="rgba(255,255,255,0.22)"/>
+                <rect x="22" y="80" width="48" height="2" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="22" y="92" width="36" height="2" rx="1" fill="rgba(255,255,255,0.14)"/>
+              </svg>
+              <span class="size-label">Large</span>
+              <span class="size-dims">~40×18×50 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--earth)">ETB 42.50</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p class="product-name">Kraft Paper Bags</p>
+          <p class="product-desc">Food-grade brown kraft paper with rope or flat handles. Perfect for bakeries, boutiques, supermarkets, and gift shops. Custom logo printing available on all sizes.</p>
+          <table class="size-price-table">
+            <thead><tr><th>Size</th><th>Best For</th><th>Price (ETB)</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td>Takeaway / Gift</td><td>15.00</td></tr>
+              <tr><td>Medium</td><td>Grocery / Retail</td><td>22.50</td></tr>
+              <tr><td>Large</td><td>Carry / Bulk</td><td>42.50</td></tr>
+            </tbody>
+          </table>
+          <p class="min-order">No minimum for standard orders • 500 units min for custom branding</p>
+          <button class="btn-order-card" onclick="scrollToOrder('Kraft Paper Bag — Small')">Order Kraft Bags →</button>
+        </div>
+      </div>
+
+      <!-- ── Non-Woven Reusable Bags ── -->
+      <div class="product-card">
+        <div class="product-img-zone">
+          <span class="product-tag">Non-Woven Reusable</span>
+          <!-- 2 sizes: Small + Medium + visual for large/tote variant -->
+          <div class="size-showcase nonwoven-bg">
+            <!-- SMALL -->
+            <div class="size-item" onclick="scrollToOrder('Non-Woven Bag — Small')">
+              <svg class="bag-sm" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="28" width="60" height="58" rx="3" fill="#7ab85c" stroke="#4a9940" stroke-width="2"/>
+                <rect x="14" y="32" width="52" height="50" rx="2" fill="#6aa84f"/>
+                <line x1="28" y1="28" x2="28" y2="16" stroke="#3a7030" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="52" y1="28" x2="52" y2="16" stroke="#3a7030" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M28 16 Q40 8 52 16" stroke="#3a7030" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="18" y="44" width="44" height="1.5" rx="1" fill="rgba(255,255,255,0.35)"/>
+                <rect x="18" y="53" width="36" height="1.2" rx="1" fill="rgba(255,255,255,0.25)"/>
+                <rect x="18" y="61" width="28" height="1.2" rx="1" fill="rgba(255,255,255,0.2)"/>
+              </svg>
+              <span class="size-label green">Small</span>
+              <span class="size-dims">~25×10×32 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--green-mid)">ETB 42.50</span>
+            </div>
+            <!-- MEDIUM -->
+            <div class="size-item" onclick="scrollToOrder('Non-Woven Bag — Medium')">
+              <svg class="bag-md" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="32" width="76" height="72" rx="3" fill="#7ab85c" stroke="#4a9940" stroke-width="2"/>
+                <rect x="17" y="36" width="66" height="64" rx="2" fill="#6aa84f"/>
+                <line x1="34" y1="32" x2="34" y2="18" stroke="#3a7030" stroke-width="4" stroke-linecap="round"/>
+                <line x1="66" y1="32" x2="66" y2="18" stroke="#3a7030" stroke-width="4" stroke-linecap="round"/>
+                <path d="M34 18 Q50 8 66 18" stroke="#3a7030" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="22" y="52" width="56" height="2" rx="1" fill="rgba(255,255,255,0.35)"/>
+                <rect x="22" y="64" width="44" height="1.5" rx="1" fill="rgba(255,255,255,0.25)"/>
+                <rect x="22" y="74" width="36" height="1.5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="22" y="84" width="48" height="1.5" rx="1" fill="rgba(255,255,255,0.18)"/>
+              </svg>
+              <span class="size-label green">Medium</span>
+              <span class="size-dims">~35×14×42 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--green-mid)">ETB 50</span>
+            </div>
+            <!-- LARGE TOTE shown smaller as reference -->
+            <div class="size-item" onclick="scrollToOrder('Non-Woven Bag — Medium')">
+              <svg class="bag-lg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="30" width="100" height="96" rx="4" fill="#7ab85c" stroke="#4a9940" stroke-width="2.5"/>
+                <rect x="16" y="35" width="88" height="87" rx="3" fill="#6aa84f"/>
+                <line x1="38" y1="30" x2="38" y2="14" stroke="#3a7030" stroke-width="5" stroke-linecap="round"/>
+                <line x1="82" y1="30" x2="82" y2="14" stroke="#3a7030" stroke-width="5" stroke-linecap="round"/>
+                <path d="M38 14 Q60 4 82 14" stroke="#3a7030" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <rect x="24" y="56" width="72" height="2.5" rx="1.2" fill="rgba(255,255,255,0.35)"/>
+                <rect x="24" y="72" width="58" height="2" rx="1" fill="rgba(255,255,255,0.25)"/>
+                <rect x="24" y="85" width="46" height="2" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="24" y="98" width="62" height="2" rx="1" fill="rgba(255,255,255,0.18)"/>
+              </svg>
+              <span class="size-label green">Large</span>
+              <span class="size-dims">~45×18×55 cm</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--green-mid)">On Request</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p class="product-name">Non-Woven Reusable Bags</p>
+          <p class="product-desc">Durable, lightweight polypropylene fabric bags, heat-sealed with ultrasonic technology. Ideal for supermarkets, events, NGOs, and corporate gifting.</p>
+          <table class="size-price-table">
+            <thead><tr><th>Size</th><th>Best For</th><th>Price (ETB)</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td>Retail / Gifting</td><td>42.50</td></tr>
+              <tr><td>Medium</td><td>Shopping / Events</td><td>50.00</td></tr>
+              <tr><td>Large</td><td>Bulk / Corporate</td><td>On Request</td></tr>
+            </tbody>
+          </table>
+          <p class="min-order">No minimum for standard orders • 500 units min for custom branding</p>
+          <button class="btn-order-card" onclick="scrollToOrder('Non-Woven Bag — Small')">Order Non-Woven Bags →</button>
+        </div>
+      </div>
+
+      <!-- ── Custom Branded Packaging ── -->
+      <div class="product-card">
+        <div class="product-img-zone">
+          <span class="product-tag">Custom Branded</span>
+          <!-- 3 branded variants: logo on paper, logo on nonwoven, large branded -->
+          <div class="size-showcase custom-bg">
+            <!-- branded paper small -->
+            <div class="size-item" onclick="scrollToOrder('Custom Branded Bag — Paper')">
+              <svg class="bag-sm" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="22" width="60" height="62" rx="4" fill="#5c6da8" stroke="#3a4d88" stroke-width="2"/>
+                <rect x="15" y="27" width="50" height="52" rx="3" fill="#4a5c96"/>
+                <rect x="10" y="22" width="60" height="11" rx="4" fill="#3a4d88"/>
+                <path d="M27 22 Q27 10 40 10 Q53 10 53 22" stroke="#2a3a70" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="18" y="40" width="44" height="18" rx="3" fill="rgba(255,255,255,0.15)"/>
+                <circle cx="30" cy="49" r="6" fill="rgba(255,255,255,0.3)"/>
+                <rect x="40" y="46" width="16" height="2.5" rx="1.2" fill="rgba(255,255,255,0.5)"/>
+                <rect x="40" y="51" width="11" height="2" rx="1" fill="rgba(255,255,255,0.3)"/>
+                <rect x="18" y="65" width="24" height="1.5" rx="1" fill="rgba(255,255,255,0.18)"/>
+              </svg>
+              <span class="size-label blue">Paper</span>
+              <span class="size-dims">Any Size</span>
+              <span style="font-size:0.72rem;font-weight:700;color:#3a4d88">ETB 28–36</span>
+            </div>
+            <!-- branded nonwoven -->
+            <div class="size-item" onclick="scrollToOrder('Custom Branded Bag — Non-Woven')">
+              <svg class="bag-md" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="28" width="76" height="76" rx="3" fill="#5c6da8" stroke="#3a4d88" stroke-width="2"/>
+                <rect x="17" y="32" width="66" height="68" rx="2" fill="#4a5c96"/>
+                <line x1="34" y1="28" x2="34" y2="15" stroke="#2a3a70" stroke-width="4" stroke-linecap="round"/>
+                <line x1="66" y1="28" x2="66" y2="15" stroke="#2a3a70" stroke-width="4" stroke-linecap="round"/>
+                <path d="M34 15 Q50 6 66 15" stroke="#2a3a70" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="22" y="50" width="56" height="22" rx="4" fill="rgba(255,255,255,0.15)"/>
+                <circle cx="38" cy="61" r="8" fill="rgba(255,255,255,0.3)"/>
+                <rect x="52" y="56" width="18" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+                <rect x="52" y="62" width="12" height="2.5" rx="1.2" fill="rgba(255,255,255,0.35)"/>
+                <rect x="22" y="80" width="36" height="2" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="22" y="87" width="26" height="2" rx="1" fill="rgba(255,255,255,0.14)"/>
+              </svg>
+              <span class="size-label blue">Non-Woven</span>
+              <span class="size-dims">Any Size</span>
+              <span style="font-size:0.72rem;font-weight:700;color:#3a4d88">ETB 30–40</span>
+            </div>
+            <!-- branded large tote -->
+            <div class="size-item" onclick="scrollToOrder('Custom Branded Bag — Non-Woven')">
+              <svg class="bag-lg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="28" width="100" height="96" rx="5" fill="#5c6da8" stroke="#3a4d88" stroke-width="2.5"/>
+                <rect x="16" y="34" width="88" height="86" rx="4" fill="#4a5c96"/>
+                <rect x="10" y="28" width="100" height="16" rx="5" fill="#3a4d88"/>
+                <path d="M36 28 Q36 12 60 12 Q84 12 84 28" stroke="#2a3a70" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="22" y="58" width="76" height="28" rx="5" fill="rgba(255,255,255,0.14)"/>
+                <circle cx="42" cy="72" r="10" fill="rgba(255,255,255,0.3)"/>
+                <rect x="58" y="66" width="28" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+                <rect x="58" y="73" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.35)"/>
+                <rect x="22" y="95" width="50" height="2.5" rx="1.2" fill="rgba(255,255,255,0.18)"/>
+                <rect x="22" y="105" width="38" height="2" rx="1" fill="rgba(255,255,255,0.14)"/>
+              </svg>
+              <span class="size-label blue">Large Tote</span>
+              <span class="size-dims">Custom Size</span>
+              <span style="font-size:0.72rem;font-weight:700;color:#3a4d88">On Request</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p class="product-name">Custom Branded Packaging</p>
+          <p class="product-desc">Print your company name, logo, slogan, or design on any bag. Submit artwork via WhatsApp, app, or website. Digital proof shared before printing begins.</p>
+          <table class="size-price-table">
+            <thead><tr><th>Type</th><th>Branding</th><th>Price (ETB)</th></tr></thead>
+            <tbody>
+              <tr><td>Non-Woven Bag</td><td>Full Logo Print</td><td>30 – 40</td></tr>
+              <tr><td>Paper Bag</td><td>Full Logo Print</td><td>28 – 36</td></tr>
+              <tr><td>Large Tote</td><td>Custom Print</td><td>On Request</td></tr>
+            </tbody>
+          </table>
+          <p class="min-order">⚡ Minimum order: 500 units • Commands 30–50% quality premium</p>
+          <button class="btn-order-card" onclick="scrollToOrder('Custom Branded Bag — Non-Woven')">Order Custom Bags →</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sales Stats -->
+    <div class="stats-strip">
+      <p class="section-label" style="margin-bottom:1rem">Sales &amp; Production</p>
+      <div class="stats-strip-grid">
+        <div class="ss-item"><strong>21,120</strong><small>Small Paper Bags / 4 mo.</small></div>
+        <div class="ss-item"><strong>23,940</strong><small>Small Non-Woven / 4 mo.</small></div>
+        <div class="ss-item earth"><strong>4,000</strong><small>Custom Branded / 4 mo.</small></div>
+        <div class="ss-item"><strong>85,400</strong><small>Total units / 4 months</small></div>
+        <div class="ss-item earth"><strong>ETB 703K</strong><small>Monthly revenue forecast</small></div>
+        <div class="ss-item"><strong>925/day</strong><small>Production capacity</small></div>
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:0.76rem;color:var(--text-muted)">Peak seasons: Meskel, Christmas, Timkat, Easter/Fasika, Eid al-Fitr — custom branded orders surge during holidays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="order">
+  <div class="section-inner">
+    <p class="section-label">Place an Order</p>
+    <h2 class="section-title">Ready to Order?</h2>
+    <p class="section-sub">Fill in your details below and we'll get back to you with a quote and delivery timeline. For custom branding, minimum 500 units per order.</p>
+
+    <div class="order-form-wrapper">
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Full Name</label>
+            <input type="text" placeholder="e.g. Selam Tadesse" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="09XXXXXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Business / Organisation Name</label>
+            <input type="text" placeholder="e.g. ABC Bakery"/>
+          </div>
+          <div class="form-group">
+            <label>Delivery Location</label>
+            <input type="text" placeholder="e.g. Bole, Addis Ababa" required/>
+          </div>
+          <div class="form-group">
+            <label>Order Type</label>
+            <select id="orderType" onchange="toggleBrandingNote()">
+              <option value="standard">Standard (No Branding)</option>
+              <option value="branded">Custom Branded (Logo/Design Print)</option>
+            </select>
+          </div>
+
+          <div class="order-items-section">
+            <p class="order-items-title">Products to Order</p>
+            <div id="itemRows">
+              <div class="order-item-row">
+                <select onchange="updateTotal()">
+                  <option value="">Select product...</option>
+                  <option>Kraft Paper Bag — Small (ETB 15.00)</option>
+                  <option>Kraft Paper Bag — Medium (ETB 22.50)</option>
+                  <option>Kraft Paper Bag — Large (ETB 42.50)</option>
+                  <option>Non-Woven Bag — Small (ETB 42.50)</option>
+                  <option>Non-Woven Bag — Medium (ETB 50.00)</option>
+                  <option>Custom Branded Bag — Non-Woven (ETB 30–40)</option>
+                  <option>Custom Branded Bag — Paper (ETB 28–36)</option>
+                </select>
+                <input type="number" min="1" placeholder="Qty" oninput="updateTotal()"/>
+                <select><option>Standard</option><option>Small</option><option>Medium</option><option>Large</option></select>
+                <button type="button" class="btn-remove" onclick="removeRow(this)">×</button>
+              </div>
+            </div>
+            <button type="button" class="btn-add-item" onclick="addRow()">+ Add Another Product</button>
+
+            <div class="order-summary">
+              <span>Estimated Total (approximate)</span>
+              <strong id="totalDisplay">—</strong>
+            </div>
+            <p id="brandingNote" style="display:none;font-size:0.76rem;color:var(--green-muted);margin-top:6px">⚡ Custom branding requires minimum 500 units. Please upload your artwork via WhatsApp to <strong>0904238384</strong> or email <strong>ecoadiss@gmail.com</strong>.</p>
+          </div>
+
+          <div class="form-group full">
+            <label>Additional Notes / Special Requirements</label>
+            <textarea placeholder="e.g. Custom logo needed, specific handle type, delivery date, bulk discount request..."></textarea>
+          </div>
+
+          <div style="grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>
+              <button type="submit" class="btn-submit">Submit Order Request</button>
+              <p class="form-note">We'll confirm your order within 24 hours via phone or email.<br/>WhatsApp also available: <strong>0904238384</strong></p>
+            </div>
+          </div>
+          <div class="success-msg" id="successMsg">
+            ✅ Thank you! Your order request has been submitted. Abubeker Ahmed will contact you within 24 hours to confirm details and pricing. You can also reach us directly at <strong>0904238384</strong> or <strong>ecoadiss@gmail.com</strong>.
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / LOCATION -->
+<section id="contact" class="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-sub">Reach out for orders, quotes, custom branding enquiries, or any questions about our products.</p>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div class="contact-info">
+            <h4>Phone</h4>
+            <a href="tel:0904238384">0904238384</a>
+            <p style="font-size:0.76rem;color:var(--text-muted);margin-top:3px">Also available on WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="contact-info">
+            <h4>Email</h4>
+            <a href="mailto:ecoadiss@gmail.com">ecoadiss@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <div class="contact-info">
+            <h4>Contact Person</h4>
+            <p>Abubeker Ahmed</p>
+            <p style="font-size:0.76rem;color:var(--text-muted);margin-top:2px">General Manager &amp; Founder</p>
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:600">Follow us</p>
+          <div class="social-links">
+            <a href="#" class="social-link">📸 Instagram</a>
+            <a href="#" class="social-link">🎵 TikTok</a>
+            <a href="#" class="social-link">👥 Facebook</a>
+            <a href="https://wa.me/251904238384" class="social-link" target="_blank">💬 WhatsApp</a>
+          </div>
+          <p style="font-size:0.73rem;color:var(--text-muted);margin-top:10px">@ecoadisspackaging on Instagram &amp; TikTok • Eco Adiss Packaging PLC on Facebook</p>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <h3>📍 Find Us</h3>
+        <div class="location-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span><strong>Factory &amp; Showroom:</strong><br/>Kolfe Keranio Sub-City, Woreda 08, Kebele 04, House No. 213<br/>Addis Ababa, Ethiopia</span>
+        </div>
+        <div class="location-badge" style="margin-top:12px">
+          <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/></svg>
+          <span>Near <strong>Merkato commercial district</strong> — easy access via major transport corridors across the city.</span>
+        </div>
+
+        <table class="hours-table">
+          <tr><td>Monday – Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr><td>Saturday</td><td>8:00 AM – 4:00 PM</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+
+        <div style="margin-top:22px;background:var(--green-dark);border-radius:12px;padding:18px;color:white">
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-muted);margin-bottom:8px;font-weight:600">Serving Areas</p>
+          <p style="font-size:0.86rem;line-height:1.65;color:rgba(255,255,255,0.75)">Merkato • Bole • Kazanchis • Piassa • Sarbet • Kolfe • Akaki • Lideta — and all Addis Ababa neighbourhoods via delivery. Expansion to Dire Dawa &amp; Bahir Dar planned.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Eco Adiss Packaging PLC</strong> — Kolfe Keranio Sub-City, Addis Ababa, Ethiopia</p>
+  <p>📞 <a href="tel:0904238384">0904238384</a> &nbsp;|&nbsp; ✉ <a href="mailto:ecoadiss@gmail.com">ecoadiss@gmail.com</a> &nbsp;|&nbsp; Contact: Abubeker Ahmed</p>
+  <p style="margin-top:10px;font-size:0.7rem">100% Eco-Friendly • Plastic Ban Compliant • Locally Made in Addis Ababa &nbsp;🌿</p>
+  <p style="margin-top:6px;font-size:0.68rem">
+    <a href="#home">Home</a> &nbsp;·&nbsp;
+    <a href="#about">About</a> &nbsp;·&nbsp;
+    <a href="#products">Products</a> &nbsp;·&nbsp;
+    <a href="#order">Orders</a> &nbsp;·&nbsp;
+    <a href="#contact">Location &amp; Contact</a>
+  </p>
+</footer>
+
+<div class="toast" id="toast">✅ Order request submitted! We'll contact you soon.</div>
+
+<script>
+  const prices = {
+    'Kraft Paper Bag — Small (ETB 15.00)': 15,
+    'Kraft Paper Bag — Medium (ETB 22.50)': 22.5,
+    'Kraft Paper Bag — Large (ETB 42.50)': 42.5,
+    'Non-Woven Bag — Small (ETB 42.50)': 42.5,
+    'Non-Woven Bag — Medium (ETB 50.00)': 50,
+    'Custom Branded Bag — Non-Woven (ETB 30–40)': 35,
+    'Custom Branded Bag — Paper (ETB 28–36)': 32
+  };
+
+  // Hamburger toggle
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navMenu.classList.toggle('open');
+  });
+  // Close menu on nav link click
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navMenu.classList.remove('open');
+    });
+  });
+
+  function addRow() {
+    const container = document.getElementById('itemRows');
+    const row = document.createElement('div');
+    row.className = 'order-item-row';
+    row.innerHTML = `
+      <select onchange="updateTotal()">
+        <option value="">Select product...</option>
+        <option>Kraft Paper Bag — Small (ETB 15.00)</option>
+        <option>Kraft Paper Bag — Medium (ETB 22.50)</option>
+        <option>Kraft Paper Bag — Large (ETB 42.50)</option>
+        <option>Non-Woven Bag — Small (ETB 42.50)</option>
+        <option>Non-Woven Bag — Medium (ETB 50.00)</option>
+        <option>Custom Branded Bag — Non-Woven (ETB 30–40)</option>
+        <option>Custom Branded Bag — Paper (ETB 28–36)</option>
+      </select>
+      <input type="number" min="1" placeholder="Qty" oninput="updateTotal()"/>
+      <select><option>Standard</option><option>Small</option><option>Medium</option><option>Large</option></select>
+      <button type="button" class="btn-remove" onclick="removeRow(this)">×</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeRow(btn) {
+    const rows = document.querySelectorAll('.order-item-row');
+    if (rows.length > 1) { btn.closest('.order-item-row').remove(); updateTotal(); }
+  }
+
+  function updateTotal() {
+    let total = 0; let valid = false;
+    document.querySelectorAll('.order-item-row').forEach(row => {
+      const sel = row.querySelector('select');
+      const qty = parseInt(row.querySelector('input')?.value) || 0;
+      if (sel && sel.value && qty > 0) { total += (prices[sel.value] || 0) * qty; valid = true; }
+    });
+    document.getElementById('totalDisplay').textContent = valid
+      ? 'ETB ' + total.toLocaleString('en-ET', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' (approx)'
+      : '—';
+  }
+
+  function toggleBrandingNote() {
+    document.getElementById('brandingNote').style.display =
+      document.getElementById('orderType').value === 'branded' ? 'block' : 'none';
+  }
+
+  function scrollToOrder(product) {
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => {
+      const sel = document.querySelector('#itemRows .order-item-row select');
+      if (sel) {
+        sel.querySelectorAll('option').forEach(opt => {
+          if (opt.text.includes(product.split('—')[0].trim())) sel.value = opt.value;
+        });
+        updateTotal();
+      }
+    }, 650);
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    const form = document.getElementById('orderForm');
+    document.getElementById('successMsg').style.display = 'block';
+    form.querySelector('.btn-submit').disabled = true;
+    form.querySelector('.btn-submit').textContent = 'Submitted ✓';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    form.querySelectorAll('input,select,textarea').forEach(el => el.disabled = true);
+  }
+
+  // Nav active highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, {passive:true});
+</script>
+</body>
+</html>
